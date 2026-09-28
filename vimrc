@@ -4,6 +4,9 @@
 set nocompatible                       " use vim, not vi
 set encoding=utf8                      " use UTF-8 encoding
 
+set keyprotocol=                       " kitty protocol drops <c-p>-style maps
+let &term = &term                      " keyprotocol only applies on term change
+
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 """""""""""""""""""""""""""""" PLUGINS """""""""""""""""""""""""""""""""""""""""
