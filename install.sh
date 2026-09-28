@@ -28,12 +28,7 @@ install_dotfiles() {
     destination="$HOME/.$file"
     if [ -f "$destination" ] || [ -d "$destination" ] || [ -L "$destination" ]; then
       warning "⚠️  ~/.$file already exists. Override? [y]es [n]o [q]uit"
-
-      if [ "$CODESPACES" = "true" ]; then
-        response="y"
-      else
-        read response
-      fi
+      read response
 
       case "$response" in
         Y | y )
@@ -59,11 +54,7 @@ install_dotfiles() {
     destination="$HOME/.$dir"
     if [ -e "$destination" ]; then
       warning "⚠️  ~/.$dir already exists. Override? [y]es [n]o [q]uit"
-      if [ "$CODESPACES" = "true" ]; then
-        response="y"
-      else
-        read response
-      fi
+      read response
 
       case "$response" in
         Y | y )
@@ -94,11 +85,7 @@ install_dotfiles() {
 
     if [ -e "$destination" ]; then
       warning "⚠️  ~/.config/$dirname already exists. Override? [y]es [n]o [q]uit"
-      if [ "$CODESPACES" = "true" ]; then
-        response="y"
-      else
-        read response
-      fi
+      read response
 
       case "$response" in
         Y | y )
@@ -127,17 +114,9 @@ install_packages() {
     if ! command -v brew > /dev/null; then
       /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     fi
-  elif [ "$CODESPACES" = "true" ]; then
-    if ! command -v brew > /dev/null; then
-      curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o /tmp/install_homebrew.sh
-      /bin/bash < /tmp/install_homebrew.sh
-      (echo; echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"') >> "$HOME/.profile"
-    fi
 
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+    brew bundle
   fi
-
-  brew bundle
 }
 
 install_js() {
