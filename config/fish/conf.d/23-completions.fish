@@ -1,1 +1,0 @@
-# Git completions are handled in ~/.config/fish/completions/g.fish

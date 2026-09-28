@@ -27,7 +27,7 @@ function fish_prompt
     set_color normal
     echo
 
-    echo -n " $PWD"
+    echo -n " "(prompt_pwd --dir-length=0)
     set_color cyan
     echo -n " \$ "
     set_color normal

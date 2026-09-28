@@ -22,11 +22,6 @@ lint_sh() {
   local count=0
   local files=()
 
-  # Gather bashrc.d files
-  for f in "$DOTFILES_ROOT"/bashrc.d/[0-9]*; do
-    [ -f "$f" ] && files+=("$f")
-  done
-
   # Gather bin scripts (skip non-shell files)
   for f in "$DOTFILES_ROOT"/bin/*; do
     [ -f "$f" ] || continue

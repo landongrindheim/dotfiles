@@ -1,6 +1,6 @@
 # Landon Grindheim's dotfiles
 
-Config files for Git, Bash, Vim and Tmux
+Config files for Git, Fish, Vim and Tmux
 
 ## Getting Started
 

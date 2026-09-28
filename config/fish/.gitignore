@@ -2,17 +2,14 @@
 # FISHER PLUGIN MANAGER FILES
 # ----------------------------------------
 completions/*
+!completions/tat.fish
 conf.d/bass.fish
-conf.d/nvm.fish
 
 # ----------------------------------------
 # FUNCTIONS/COMPLETIONS FROM PLUGINS
 # ----------------------------------------
 functions/bass.fish
 functions/fisher.fish
-functions/nvm.fish
-functions/_nvm*
-completions/nvm.fish
 
 # ----------------------------------------
 # FISH CACHE & LOCAL STATE FILES

@@ -22,7 +22,7 @@ symlink() {
 
 install_dotfiles() {
   # List of dotfiles to symlink (explicit is better than glob patterns)
-  dotfiles="bashrc ctags gitconfig gitignore tmux.conf vimrc"
+  dotfiles="ctags gitconfig gitignore tmux.conf vimrc"
 
   for file in $dotfiles; do
     destination="$HOME/.$file"
@@ -50,7 +50,7 @@ install_dotfiles() {
   done
 
   # Handle directories that need special treatment
-  for dir in bashrc.d bash_completion.d bin git_template vim; do
+  for dir in bin git_template vim; do
     destination="$HOME/.$dir"
     if [ -e "$destination" ]; then
       warning "⚠️  ~/.$dir already exists. Override? [y]es [n]o [q]uit"
@@ -120,20 +120,8 @@ install_packages() {
 }
 
 install_js() {
-  mkdir -p "$HOME/.nvm"
-
-  if ! command -v nvm > /dev/null; then
-    PROFILE=/dev/null curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
-    success "✅ nvm installed"
-  fi
-
-  source "$HOME/.bashrc.d/25-nvm"
-
   if ! command -v node > /dev/null; then
-    # install the latest (long-term-supported) Node and make it the default
-    nvm install --lts
-    nvm use --lts
-    nvm alias default lts/*
+    mise use --global node@lts
   fi
 }
 
@@ -159,4 +147,4 @@ success "🏗️ configuring Vim"
 configure_vim
 
 success "🎉🎉🎉 all done 🎉🎉🎉"
-success "Make sure to run 'source ~/.bashrc'"
+success "Run 'exec fish' to load the new config"
