@@ -16,6 +16,7 @@ function g
         git status
     end
 end
+complete -c g -w git
 
 function gg
     if not git rev-parse --is-inside-working-tree >/dev/null 2>&1
