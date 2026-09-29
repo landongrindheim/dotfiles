@@ -115,8 +115,22 @@ install_packages() {
       /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     fi
 
+    eval "$(/opt/homebrew/bin/brew shellenv)"
     brew bundle
   fi
+}
+
+install_fish_plugins() {
+  if ! command -v fish > /dev/null; then
+    warning "⚠️  fish not found, skipping Fish plugins"
+    return
+  fi
+
+  if ! fish -c "functions -q fisher"; then
+    fish -c "curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher"
+  fi
+
+  fish -c "fisher update"
 }
 
 install_js() {
@@ -139,6 +153,9 @@ install_dotfiles
 
 success "🏗️ installing packages"
 install_packages
+
+success "🏗️ installing Fish plugins"
+install_fish_plugins
 
 success "🏗️ installing JavaScript"
 install_js
