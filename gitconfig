@@ -34,6 +34,8 @@
 [init]
   defaultBranch = main
   templatedir = "~/.git_template"
+[url "git@github.com:"]
+  insteadOf = https://github.com/
 [gpg]
   format = ssh
 [gpg "ssh"]
