@@ -117,19 +117,6 @@ install_packages() {
 
     eval "$(/opt/homebrew/bin/brew shellenv)"
     brew bundle
-  elif command -v apt-get > /dev/null; then
-    sudo apt-get update
-    xargs sudo apt-get install -y < linux-packages
-
-    mkdir -p "$HOME/.local/bin"
-    ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
-
-    if ! command -v mise > /dev/null; then
-      curl -fsSL https://mise.run | sh
-    fi
-    export PATH="$HOME/.local/bin:$PATH"
-  else
-    warning "⚠️  unsupported platform, skipping packages"
   fi
 }
 

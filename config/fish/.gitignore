@@ -3,12 +3,10 @@
 # ----------------------------------------
 completions/*
 !completions/tat.fish
-conf.d/bass.fish
 
 # ----------------------------------------
 # FUNCTIONS/COMPLETIONS FROM PLUGINS
 # ----------------------------------------
-functions/bass.fish
 functions/fisher.fish
 
 # ----------------------------------------

@@ -36,6 +36,4 @@ if test (uname) = Darwin
         set -l brew_ctags (brew --prefix)/bin/ctags
         alias ctags $brew_ctags
     end
-else
-    alias pbcopy 'xclip -selection clipboard'
 end
