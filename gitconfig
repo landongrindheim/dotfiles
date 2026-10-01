@@ -23,6 +23,8 @@
 [core]
   excludesfile = ~/.gitignore
   editor = vim --noplugin
+  untrackedCache = true
+  fsmonitor = true
 [apply]
   whitespace = nowarn
 [merge]
