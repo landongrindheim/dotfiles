@@ -100,6 +100,20 @@ nnoremap <silent><c-j> :TmuxNavigateDown<cr>
 nnoremap <silent><c-k> :TmuxNavigateUp<cr>
 nnoremap <silent><c-h> :TmuxNavigateLeft<cr>
 nnoremap <silent><c-l> :TmuxNavigateRight<cr>
+if exists('$REX_BLOCK') && !exists('$TMUX')
+  let g:tmux_navigator_no_mappings = 1
+  function! s:RexNavigate(wincmd, direction)
+    let l:previous = winnr()
+    execute 'wincmd ' . a:wincmd
+    if winnr() == l:previous
+      call job_start(['rex', 'do', '-e', 'rex.session.focus_direction{direction="' . a:direction . '"}'], {'in_io': 'null', 'out_io': 'null', 'err_io': 'null'})
+    endif
+  endfunction
+  nnoremap <silent><c-h> :call <SID>RexNavigate('h', 'left')<cr>
+  nnoremap <silent><c-j> :call <SID>RexNavigate('j', 'down')<cr>
+  nnoremap <silent><c-k> :call <SID>RexNavigate('k', 'up')<cr>
+  nnoremap <silent><c-l> :call <SID>RexNavigate('l', 'right')<cr>
+endif
                                        " auto-indent entire file
 map <leader>i mmgg=G`m
                                        " count matches in current file

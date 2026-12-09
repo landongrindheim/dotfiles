@@ -3,6 +3,7 @@
 # ----------------------------------------
 completions/*
 !completions/tat.fish
+!completions/rex.fish
 
 # ----------------------------------------
 # FUNCTIONS/COMPLETIONS FROM PLUGINS
