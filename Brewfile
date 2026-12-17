@@ -3,7 +3,6 @@
 # brew bundle --file=<path-to-Brewfile>
 brew "bash"
 brew "bat"
-brew "ctags"
 brew "elm" if OS.mac?
 brew "fd"
 brew "fish"

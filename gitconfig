@@ -10,7 +10,6 @@
   uncommit = reset --soft HEAD^
   unstage = reset
   staged = diff --cached
-  ctags = "!.git/hooks/ctags"
   git = !exec git
   g = !exec git
 [color]
@@ -35,7 +34,6 @@
   prune = true
 [init]
   defaultBranch = main
-  templatedir = "~/.git_template"
 [url "git@github.com:"]
   insteadOf = https://github.com/
 [gpg]

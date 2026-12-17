@@ -30,10 +30,3 @@ function gg
     end
 end
 
-# macOS specific aliases
-if test (uname) = Darwin
-    if test -f (brew --prefix)/bin/ctags
-        set -l brew_ctags (brew --prefix)/bin/ctags
-        alias ctags $brew_ctags
-    end
-end

@@ -22,7 +22,7 @@ symlink() {
 
 install_dotfiles() {
   # List of dotfiles to symlink (explicit is better than glob patterns)
-  dotfiles="ctags gitconfig gitignore tmux.conf vimrc"
+  dotfiles="gitconfig gitignore tmux.conf vimrc"
 
   for file in $dotfiles; do
     destination="$HOME/.$file"
@@ -50,7 +50,7 @@ install_dotfiles() {
   done
 
   # Handle directories that need special treatment
-  for dir in bin git_template vim; do
+  for dir in bin vim; do
     destination="$HOME/.$dir"
     if [ -e "$destination" ]; then
       warning "⚠️  ~/.$dir already exists. Override? [y]es [n]o [q]uit"

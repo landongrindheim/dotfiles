@@ -126,9 +126,6 @@ nnoremap Q <Nop>
 nnoremap <leader><leader> :nohl<cr>
                                        " clear all trailing white space
 nmap <leader>w :%s/\s\+$//e<cr>
-                                       " navigate ctags with left and right
-nmap <left> :tprev<cr>
-nmap <right> :tnext<cr>
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
