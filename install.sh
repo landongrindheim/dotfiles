@@ -17,7 +17,7 @@ error() {
 symlink() {
   local origin=$1 destination=$2
   ln -s "$origin" "$destination"
-  success "🔗 symlinking ~/.$origin"
+  success "🔗 symlinking $destination"
 }
 
 install_dotfiles() {
